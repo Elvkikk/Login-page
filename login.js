@@ -16,6 +16,21 @@ function loadIonicons() {
 loadIonicons();
 
 
+function showProfile() {
+    document.querySelector('#login-view') .style.display = 'none'; // Dölj inloggningsvyn, elementet tas bort helt från sidans layout. Det syns inte och tar ingen plats.
+    document.querySelector('#profile-view') .style.display = 'block'; // Visa den personliga sidan, funktionen svisar ett element som tidigare har varit dolt som ett "block-element".
+    
+}
+
+function showLogin() {
+    alert("${email} Inloggning lyckades!"); // Visa en alert med e-postadressen som har loggat in
+}
+
+function clearInputs() {
+    document.querySelector('#user-mail').value = ''; // Rensa e-postinputfältet genom att sätta dess värde till en tom sträng
+    document.querySelector('#user-password').value = ''; // Rensa lösenordsinputfältet genom att sätta dess värde till en tom sträng
+}
+
 // Funktion för att hantera inloggning
 const testEmail = "test@example.com"; // hårdkodad e-postadress för testning
 const testPassword = "password123"; // hårdkodat lösenord för testning
@@ -27,29 +42,18 @@ function handleLogin(event) {
     const password = document.querySelector('#user-password') .value; // Hämta lösenordsvärdet från inputfältet
     // Kontrollera om den angivna e-posten och lösenordet matchar de hårdkodade testvärdena
     if (email === testEmail && password === testPassword) {
-        
         showProfile();
+        showLogin();
         clearInputs();
     } else {
         alert("Felaktig e-post eller lösenord. Försök igen.");
     }
 }
 
-function showProfile() {
-    document.querySelector('#login-view') .style.display = 'none'; // Dölj inloggningsvyn, elementet tas bort helt från sidans layout. Det syns inte och tar ingen plats.
-    document.querySelector('#profile-view') .style.display = 'block'; // Visa den personliga sidan, funktionen svisar ett element som tidigare har varit dolt som ett "block-element".
-    alert(`${email} Inloggning lyckades! Välkommen!`); // Visa en alert som indikerar att inloggningen var framgångsrik
-}
-
 function logout() {
     document.querySelector('#login-view').style.display = 'block'; // Visa inloggningsvyn igen
     document.querySelector('#profile-view').style.display = 'none'; // Dölj den personliga sidan
-    
-}
-
-function clearInputs() {
-    document.querySelector('#user-mail').value = ''; // Rensa e-postinputfältet genom att sätta dess värde till en tom sträng
-    document.querySelector('#user-password').value = ''; // Rensa lösenordsinputfältet genom att sätta dess värde till en tom sträng
+  
 }
 
 // Referens:
