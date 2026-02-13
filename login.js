@@ -49,3 +49,6 @@ function clearInputs() {
     document.querySelector('#user-mail').value = ''; // Rensa e-postinputfältet genom att sätta dess värde till en tom sträng
     document.querySelector('#user-password').value = ''; // Rensa lösenordsinputfältet genom att sätta dess värde till en tom sträng
 }
+
+// Referens:
+// Icons: https://ionic.io/ionicons
