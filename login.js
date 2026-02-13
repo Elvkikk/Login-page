@@ -27,6 +27,7 @@ function handleLogin(event) {
     const password = document.querySelector('#user-password') .value; // Hämta lösenordsvärdet från inputfältet
     // Kontrollera om den angivna e-posten och lösenordet matchar de hårdkodade testvärdena
     if (email === testEmail && password === testPassword) {
+        alert(`${email} Inloggning lyckades! Välkommen!`); // Visa en alert som indikerar att inloggningen var framgångsrik
         showProfile();
         clearInputs();
     } else {
