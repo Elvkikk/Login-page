@@ -26,9 +26,8 @@ function greetUser() {
     // 1. Hämta värdet från input-fältet
     const email = document.getElementById("user-mail").value;
 
-    // 2. Kontrollera om fältet är tomt
-    if (email !== "") {
-        alert("Välkommen tillbaka, " + email + "!");
+    if (email === testEmail ) {
+        alert("Välkommen, " + email + "!");
     } else {
         alert("Vänligen fyll i din e-post innan du fortsätter.");
     }
@@ -50,6 +49,8 @@ function handleLogin(event) {
     const password = document.querySelector('#user-password') .value; // Hämta lösenordsvärdet från inputfältet
     // Kontrollera om den angivna e-posten och lösenordet matchar de hårdkodade testvärdena
     if (email === testEmail && password === testPassword) {
+        
+        alert("Välkommen, " + email + "!");
         showProfile();
         clearInputs();
     } else {
