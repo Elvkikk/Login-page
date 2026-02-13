@@ -1,4 +1,4 @@
-// Funktion för att ladda in fån Ionicons CDN
+// Funktion för att ladda in ikoner fån Ionicons CDN
 function loadIonicons() {
   // ESM-versionen (för moderna webbläsare) ESM = EcmaScript Module gör så att man kan importera och exportera moduler i JavaScript från externa filer
   const scriptModule = document.createElement('script'); // Skapa ett script-element
@@ -14,8 +14,6 @@ function loadIonicons() {
 }
 
 loadIonicons();
-
-
 
 function showProfile() {
     document.querySelector('#login-view') .style.display = 'none'; // Dölj inloggningsvyn, elementet tas bort helt från sidans layout. Det syns inte och tar ingen plats.
@@ -39,7 +37,6 @@ function checkLoginStatus() {
         console.log("Ingen inloggningsstatus hittades.");
     }
 }
-
 // Funktion för att hantera inloggning
 const testEmail = "test@example.com"; // hårdkodad e-postadress för testning
 const testPassword = "password123"; // hårdkodat lösenord för testning
