@@ -27,7 +27,7 @@ function handleLogin(event) {
     const password = document.querySelector('#user-password') .value; // Hämta lösenordsvärdet från inputfältet
     // Kontrollera om den angivna e-posten och lösenordet matchar de hårdkodade testvärdena
     if (email === testEmail && password === testPassword) {
-        alert(`${email} Inloggning lyckades! Välkommen!`); // Visa en alert som indikerar att inloggningen var framgångsrik
+        
         showProfile();
         clearInputs();
     } else {
@@ -38,6 +38,7 @@ function handleLogin(event) {
 function showProfile() {
     document.querySelector('#login-view') .style.display = 'none'; // Dölj inloggningsvyn, elementet tas bort helt från sidans layout. Det syns inte och tar ingen plats.
     document.querySelector('#profile-view') .style.display = 'block'; // Visa den personliga sidan, funktionen svisar ett element som tidigare har varit dolt som ett "block-element".
+    alert(`${email} Inloggning lyckades! Välkommen!`); // Visa en alert som indikerar att inloggningen var framgångsrik
 }
 
 function logout() {
