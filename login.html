@@ -27,14 +27,14 @@
                     <a href="#">Glömt Lösenord?</a>
                 </div>
                     <div>
-                        <button type="submit" class="button login-btn">Logga In</button> <!-- Inloggningsknapp som triggar handleLogin-funktionen när den klickas -->
+                        <button type="submit" class="button login-btn" oncklick="greetUSer()">Logga In</button> <!-- Inloggningsknapp som triggar handleLogin-funktionen när den klickas -->
                     </div>
                     <div class="register-link">
                         <p>Har du inget konto? <a href="#">Registrera</a></p>
                     </div>
             </form>
         </div>
-        <div id="profile-view" class="profile-box" style="display: none;"> <!-- Denna div-box visas efter inloggning, innehåller användarens profilinformation och inställningar samt utlogning instruktioner -->
+        <div id="profile-view" class="profile-box" style="display: none;" showLogin();> <!-- Denna div-box visas efter inloggning, innehåller användarens profilinformation och inställningar samt utlogning instruktioner -->
             <div class="profile-card"> 
                 <ul style="list-style-type: none;">
                         <li><a href="#" style="text-decoration: none; color:black;">Min Profil</a></li>

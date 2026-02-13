@@ -22,8 +22,16 @@ function showProfile() {
     
 }
 
-function showLogin() {
-    alert("${email} Inloggning lyckades!"); // Visa en alert med e-postadressen som har loggat in
+function greetUser() {
+    // 1. Hämta värdet från input-fältet
+    const email = document.getElementById("user-mail").value;
+
+    // 2. Kontrollera om fältet är tomt
+    if (email !== "") {
+        alert("Välkommen tillbaka, " + email + "!");
+    } else {
+        alert("Vänligen fyll i din e-post innan du fortsätter.");
+    }
 }
 
 function clearInputs() {
@@ -43,7 +51,6 @@ function handleLogin(event) {
     // Kontrollera om den angivna e-posten och lösenordet matchar de hårdkodade testvärdena
     if (email === testEmail && password === testPassword) {
         showProfile();
-        showLogin();
         clearInputs();
     } else {
         alert("Felaktig e-post eller lösenord. Försök igen.");
