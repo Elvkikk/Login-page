@@ -9,7 +9,32 @@
 </head>
 <body>
     <section>
-        
+        <div id="login-view" class="login-box"> <!-- Denna div-box visas innan inloggning, innehållande information/instruktion för inloggning -->
+            <form>
+                <h2 class="h2-logga-in">Logga In</h2>
+                <div class="input-box"> <!-- 1:a input-box som innehåller både ikon och inputfält för email -->
+                    <span class="icon"><ion-icon name="mail-outline"></ion-icon></span>
+                    <input type="email" id="user-mail" required>
+                    <label>Email</label>
+                </div>
+                <div class="input-box"> <!-- 2:a input-box som innehåller både ikon och inputfält för lösenord -->
+                    <span class="icon"><ion-icon name="lock-closed-outline"></ion-icon></span>
+                    <input type="password" id="user-password" required>
+                    <label>Lösenord</label>
+                </div>
+                <div class="remember-forgot">
+                    <label><input type="checkbox"> Kom ihåg mig</label>
+                    <a href="#">Glömt Lösenord?</a>
+                </div>
+                    <div>
+                        <button type="submit" class="button login-btn">Logga In</button> <!-- Inloggningsknapp som triggar handleLogin-funktionen när den klickas -->
+                    </div>
+                    <div class="register-link">
+                        <p>Har du inget konto? <a href="#">Registrera</a></p>
+                    </div>
+            </form>
+        </div>
+
     </section>
     
 </body>
