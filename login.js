@@ -16,26 +16,28 @@ function loadIonicons() {
 loadIonicons();
 
 
+
 function showProfile() {
     document.querySelector('#login-view') .style.display = 'none'; // Dölj inloggningsvyn, elementet tas bort helt från sidans layout. Det syns inte och tar ingen plats.
     document.querySelector('#profile-view') .style.display = 'block'; // Visa den personliga sidan, funktionen svisar ett element som tidigare har varit dolt som ett "block-element".
     
 }
 
-function greetUser() {
-    // 1. Hämta värdet från input-fältet
-    const email = document.getElementById("user-mail").value;
-
-    if (email === testEmail ) {
-        alert("Välkommen, " + email + "!");
-    } else {
-        alert("Vänligen fyll i din e-post innan du fortsätter.");
-    }
-}
-
 function clearInputs() {
     document.querySelector('#user-mail').value = ''; // Rensa e-postinputfältet genom att sätta dess värde till en tom sträng
     document.querySelector('#user-password').value = ''; // Rensa lösenordsinputfältet genom att sätta dess värde till en tom sträng
+}
+
+function checkLoginStatus() {
+    const status = localStorage.getItem("isLoggedIn"); // Hämta värdet från localStorage som indikerar om användaren är inloggad eller inte
+    
+    if (status === "true") {
+        // Om inloggningsstatusen är "true", visa den personliga sidan
+        showProfile();
+        console.log("Användaren är inloggad.");
+    } else {
+        console.log("Ingen inloggningsstatus hittades.");
+    }
 }
 
 // Funktion för att hantera inloggning
@@ -50,6 +52,8 @@ function handleLogin(event) {
     // Kontrollera om den angivna e-posten och lösenordet matchar de hårdkodade testvärdena
     if (email === testEmail && password === testPassword) {
         
+        localStorage.setItem('isLoggedIn', 'true'); // Spara inloggningsstatus i localStorage
+        localStorage.setItem('user-email', email); // Spara inloggad användare i localStorage
         alert("Välkommen, " + email + "!");
         showProfile();
         clearInputs();
@@ -61,8 +65,8 @@ function handleLogin(event) {
 function logout() {
     document.querySelector('#login-view').style.display = 'block'; // Visa inloggningsvyn igen
     document.querySelector('#profile-view').style.display = 'none'; // Dölj den personliga sidan
-  
+    localStorage.setItem('isLoggedIn', 'false'); // Uppdatera inloggningsstatus i localStorage
 }
 
-// Referens:
-// Icons: https://ionic.io/ionicons
+
+checkLoginStatus();
